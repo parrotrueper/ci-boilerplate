@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Exit on error
+set -eEuo pipefail
+
+# shellcheck source=/dev/null
+. ci/functions.sh
+
+# Error handling
+trap 'err "ERROR at $0 line ${BASH_LINENO[0]}. Exiting."; exit 1' ERR
+
+run scripts/setup.sh
+run scripts/run-dev-container.sh
+

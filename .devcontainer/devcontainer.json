@@ -1,0 +1,41 @@
+// For format details, see https://aka.ms/devcontainer.json. For config options, see the
+// README at: https://github.com/devcontainers/templates/tree/main/src/cpp
+{
+  "name": "ARM STM32 C++ Dev",
+  "runArgs": [
+    "--device=/dev/:/dev/",
+    "--net=host",
+    "--publish-all"
+  ],
+  "build": {
+    "dockerfile": "${localWorkspaceFolder}/dev-docker/Dockerfile"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "marus25.cortex-debug",
+        "ms-vscode.cpptools",
+        "ms-azuretools.vscode-docker",
+        "jeff-hykin.better-cpp-syntax",
+        "akiramiyakoda.cppincludeguard",
+        "ms-vscode-remote.remote-containers",
+        "zixuanwang.linkerscript",
+        "mcu-debug.memory-view",
+        "mcu-debug.rtos-views",
+        "ms-vscode.vscode-serial-monitor",
+        "timonwong.shellcheck",
+        "zchrissirhcz.cmake-highlight"
+      ]
+    }
+  },
+  "mounts": [
+    "type=bind,source=/etc/localtime,target=/etc/localtime,readonly",
+    "type=bind,source=/etc/timezone,target=/etc/timezone,readonly",
+    "type=bind,source=/dev,target=/dev",
+    "type=bind,source=/run/udev,target=/run/udev",
+    "type=bind,source=${localEnv:HOME}${localEnv:USERPROFILE}/.ssh,target=/home/rabbit/.ssh,readonly"
+  ],
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached",
+  "workspaceFolder": "/workspace",
+  "remoteUser": "rabbit"
+}

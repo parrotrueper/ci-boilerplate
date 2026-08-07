@@ -1,0 +1,58 @@
+{
+    "serial": {
+        "some_module": {
+            "path": "./modules/some_module/test",
+            "skip": "no",
+            "pytests": "no",
+            "version_path": "none"
+        },
+        "doofer": {
+            "path": "./modules/doofer/test",
+            "skip": "no",
+            "pytests": "no",
+            "version_path": "none"
+        },
+        "foo": {
+            "path": "./foo_app/test",
+            "skip": "no",
+            "pytests": "yes",
+            "version_path": "./foo_app/version.h"
+        },
+        "bar": {
+            "path": "./bar_app/test",
+            "skip": "no",
+            "pytests": "no",
+            "version_path": "none"
+        }
+    },
+    "parallel": {
+        "an_app_with_gtest_parallel": {
+            "path": "./an_app_with_gtest_parallel/test",
+            "run": "Full",
+            "skip": "no",
+            "pytests": "no",
+            "version_path": "./an_app_with_gtest_parallel/version.h",
+
+            "build_config": "theconfig"
+        },
+        "another_app_with_gtest_parallel": {
+            "path": "./another_app_with_gtest_parallel/test",
+            "run": "Full",
+            "skip": "no",
+            "pytests": "no",
+            "version_path": "./another_app_with_gtest_parallel/version.h",
+
+            "build_config": "theconfig"
+        }
+    },
+    "toolchain": {
+        "gcc_version": "/usr/bin/gcc-14",
+        "gpp_version": "/usr/bin/g++-14",
+        "gtest_options": {
+            "GTEST_COLOR": "yes",
+            "GTEST_OUTPUT_ON_FAILURE": 1,
+            "GTEST_OUTPUT": "json",
+            "GTEST_BREAK_ON_FAILURE": 69
+        }
+    }
+}

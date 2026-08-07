@@ -1,0 +1,24 @@
+{
+    "exes": {
+        "foo_gui":{
+            "version_variable": "FOO_VERSION",
+            "version_suffix": "gui",
+            "name": "foo_gui_app.Desktop",
+            "build_path": "./foo_gui",
+            "win_binary": "./foo_gui/foo_gui_app.Desktop/bin/Release/net8.0/win-x64/publish/foo_gui_app.Desktop.exe",
+            "win_output": "./Foo_Gui.exe",
+            "linux_binary": "./foo_gui/foo_gui_app.Desktop/bin/Release/net8.0/linux-x64/publish/foo_gui_app.Desktop",
+            "linux_output": "./Foo_Gui_nix"
+        },
+        "bar_gui":{
+            "version_variable": "BAR_VERSION",
+            "version_suffix": "gui",
+            "name": "bar_gui_app.Desktop",
+            "build_path": "./bar_gui",
+            "win_binary": "./bar_gui/bar_gui_app.Desktop/bin/Release/net8.0/win-x64/publish/bar_gui_app.Desktop.exe",
+            "win_output": "./Bar_Gui.exe",
+            "linux_binary": "./bar_gui/bar_gui_app.Desktop/bin/Release/net8.0/linux-x64/publish/bar_gui_app.Desktop",
+            "linux_output": "./Bar_Gui_nix"
+        }
+    }
+}

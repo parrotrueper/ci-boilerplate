@@ -1,0 +1,75 @@
+#!/usr/bin/env bash
+# Exit on error
+set -eEuo pipefail
+
+# shellcheck source=/dev/null
+. ci/functions.sh
+
+# Error handling
+trap 'err "ERROR at $0 line ${BASH_LINENO[0]}. Exiting."; exit 1' ERR
+
+onwsl=$(is_wsl)
+
+##################
+# Function that runs the PowerShell script for the GDB server if WSL is detected
+##################
+run_on_win_host(){
+    # we are on a Windows host so run the PowerShell script instead
+    cmd.exe /mnt/c/wsl-helpers/win-start-gdb-server.ps1
+}
+
+
+##################
+# Function that starts the GDB server on the host
+##################
+run_on_linux_host(){
+
+    port_num=61234
+    # we are on a linux host
+    # Expecting the server and programmer to be installed under /opt/st, make sure it is available
+    stgdbserv=$(find /opt/st -name ST-LINK_gdbserver)
+    if [[ -z "${stgdbserv}" ]]; then
+        echo "ERROR: ST-LINK_gdbserver NOT FOUND! in /opt/st/"
+        return 1
+    fi
+    # now check for the CLI programmer
+    st_prog_cli=$(find /opt/st -name STM32_Programmer_CLI)
+    # just get the path now
+    if [[ -z "${st_prog_cli}" ]]; then
+        echo "ERROR: STM32_Programmer_CLI NOT FOUND! in /opt/st/"
+        return 1
+    fi
+    # just get the path for the programmer cli
+    st_prog_cli_path=${st_prog_cli%/*}
+
+    # just the path for the gdb server binary
+    st_gdb_serv_path=${stgdbserv%/*}
+
+
+    # start the GDB server
+    cd "${st_gdb_serv_path}"
+
+    # Start the GDB server
+    # startup arguments
+    # -e enable persisten mode
+    # -f <log file>
+    # -p TCP port
+    # -r <max delay> in status refresh in seconds
+    # -d enable SWD mode
+    # -cp <path> to the CLI programmer
+
+    ./ST-LINK_gdbserver -e -f /opt/st/debug.log -p "${port_num}" -r 15 -d -cp "${st_prog_cli_path}"
+    # we do not return here
+
+}
+
+if [[ "${onwsl}" = "yes" ]]; then
+    echo "WSL detected"
+    run_on_win_host
+    retval=$?
+else
+    run_on_linux_host
+    retval=$?
+fi
+
+exit "${retval}"

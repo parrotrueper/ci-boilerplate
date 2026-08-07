@@ -1,0 +1,171 @@
+{
+    "version": "2.0.0",
+    "_runner": "terminal",
+    "tasks": [
+        {
+            "label": "Clang format",
+            "group": "build",
+            "type": "shell",
+            "command": "${workspaceFolder}/scripts/do-clang-format.sh",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": "$gcc"
+        },
+        {
+            "label": "Build HIL test",
+            "group": "build",
+            "type": "shell",
+            "command": "${workspaceFolder}/scripts/build-fw.sh",
+            "args": [
+                "-d",
+                "-t",
+                "hil_test"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": "$gcc"
+        },
+        {
+            "label": "Build foo",
+            "group": "build",
+            "type": "shell",
+            "command": "${workspaceFolder}/scripts/build-fw.sh",
+            "args": [
+                "-d",
+                "-t",
+                "foo"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": "$gcc"
+        },
+        {
+            "label": "Build bar application",
+            "group": "build",
+            "type": "shell",
+            "command": "${workspaceFolder}/scripts/build-fw.sh",
+            "args": [
+                "-d",
+                "-t",
+                "bar"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": "$gcc"
+        },
+        {
+            "label": "Program foo",
+            "type": "shell",
+            "command": "bash",
+            "args": [
+                "${workspaceFolder}/scripts/debug/program-stm32-bin.sh",
+                "${workspaceFolder}/foo.bin",
+                "0x8000000"
+            ],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "Program bar",
+            "group": "build",
+            "type": "shell",
+            "command": "bash",
+            "args": [
+                "${workspaceFolder}/scripts/debug/program-stm32.sh",
+                "-f",
+                "${workspaceFolder}/bar.elf"
+            ],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "Test foo app",
+            "group": "test",
+            "type": "shell",
+            "command": "${workspaceFolder}/scripts/test/run-serial-tests.sh",
+            "args": [
+                "-d",
+                "-t",
+                "foo"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": "$gcc"
+        },
+        {
+            "label": "Test bar app",
+            "group": "test",
+            "type": "shell",
+            "command": "${workspaceFolder}/scripts/test/run-serial-tests.sh",
+            "args": [
+                "-d",
+                "-t",
+                "bar"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": "$gcc"
+        },
+        {
+            "label": "Test some module",
+            "group": "test",
+            "type": "shell",
+            "command": "${workspaceFolder}/scripts/test/run-serial-tests.sh",
+            "args": [
+                "-t",
+                "some_module"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": "$gcc"
+        },
+        {
+            "label": "Test doofer",
+            "group": "test",
+            "type": "shell",
+            "command": "${workspaceFolder}/scripts/test/run-serial-tests.sh",
+            "args": [
+                "-t",
+                "doofer"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": "$gcc"
+        },
+        {
+            "label": "Test All serial",
+            "group": "test",
+            "type": "shell",
+            "command": "${workspaceFolder}/scripts/test/run-serial-tests.sh",
+            "args": [
+                "-t",
+                "ALL-serial"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": "$gcc"
+        },
+        {
+            "label": "Insert header guard",
+            "type": "shell",
+            "command": "${workspaceFolder}/scripts/misc/insert-header-guard.sh",
+            "args": [
+                "${file}"
+            ],
+            "problemMatcher": []
+        }
+    ]
+}

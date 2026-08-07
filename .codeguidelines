@@ -1,0 +1,22 @@
+exclude_dir_list:
+  test
+  build
+  Middlewares
+  AZURE_RTOS
+  NetXDuo
+  CMSIS
+  STM32H7xx_HAL_Driver
+  .dependencies
+  test_support
+  Core
+  BSP
+  STM32G0xx_HAL_Driver
+
+ignore_identifier_list:
+  NXD_MQTT_
+  nxd_mqtt_
+  FLASH_NB_
+
+ignore_file_list:
+  stm32_lock.h
+  newlib_lock_glue.c

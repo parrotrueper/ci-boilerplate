@@ -1,0 +1,8 @@
+// See https://go.microsoft.com/fwlink/?LinkId=733558
+// for the documentation about the tasks.json format
+
+// Options for Visual Studio Code compatibility
+-width=0 // no line wrapping
++fia // disable supplemental messages which VS Code doesn't support
+-"format=%f:%l:%C: %t: %t %n: %m" // match compiler message format
++ffn // always emit absolue path

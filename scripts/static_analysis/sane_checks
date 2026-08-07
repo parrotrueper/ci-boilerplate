@@ -1,0 +1,124 @@
+#!/usr/bin/env bash
+set -eEuo pipefail
+
+usage() {
+    cat <<'EOF'
+Run simple static sanity checks on source files.
+
+Usage:
+    sane_checks [-spaghetti_code] [-warn-length <lines>] [-fail-length <lines>] [-length <lines>] <file1> [file2 ...]
+
+Options:
+    -spaghetti_code      Warn loudly but do not fail the build
+    -warn-length <lines> Soft warning threshold (non-blocking)
+    -fail-length <lines> Hard failure threshold (blocking unless -spaghetti_code)
+    -length <lines>      Backward-compatible alias for -fail-length
+    -h                   Show help
+EOF
+}
+
+fail() {
+    printf "[ERROR] %s\n" "$1" >&2
+    exit 1
+}
+
+warn_lines=""
+fail_lines=""
+spaghetti_code="false"
+files=()
+
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        -h|--help)
+            usage
+            exit 0
+            ;;
+        -length)
+            shift
+            [[ $# -gt 0 ]] || fail "Missing value for -length"
+            fail_lines="$1"
+            ;;
+        -warn-length)
+            shift
+            [[ $# -gt 0 ]] || fail "Missing value for -warn-length"
+            warn_lines="$1"
+            ;;
+        -fail-length)
+            shift
+            [[ $# -gt 0 ]] || fail "Missing value for -fail-length"
+            fail_lines="$1"
+            ;;
+        -spaghetti_code)
+            spaghetti_code="true"
+            ;;
+        -* )
+            fail "Unknown option: $1"
+            ;;
+        * )
+            files+=("$1")
+            ;;
+    esac
+    shift
+done
+
+if [[ -z "${warn_lines}" && -z "${fail_lines}" ]]; then
+    fail "Provide at least one threshold: -warn-length or -fail-length (or -length)"
+fi
+
+if [[ -n "${warn_lines}" ]] && [[ ! "${warn_lines}" =~ ^[1-9][0-9]*$ ]]; then
+    fail "-warn-length must be a positive integer"
+fi
+
+if [[ -n "${fail_lines}" ]] && [[ ! "${fail_lines}" =~ ^[1-9][0-9]*$ ]]; then
+    fail "-fail-length must be a positive integer"
+fi
+
+if [[ -n "${warn_lines}" && -n "${fail_lines}" ]] && (( warn_lines > fail_lines )); then
+    fail "-warn-length cannot be greater than -fail-length"
+fi
+
+[[ ${#files[@]} -gt 0 ]] || fail "No input files provided"
+
+warn_violations=0
+warn_violation_count=0
+fail_violations=0
+fail_violation_count=0
+red='\033[1;31m'
+yellow='\033[1;33m'
+reset='\033[0m'
+
+for file in "${files[@]}"; do
+    if [[ ! -f "${file}" ]]; then
+        fail "File not found: ${file}"
+    fi
+
+    line_count=$(wc -l < "${file}")
+    if [[ -n "${warn_lines}" ]] && (( line_count > warn_lines )); then
+        warn_violation_count=$((warn_violation_count + 1))
+        printf "[WARN] %s has %d lines (warn max: %d)\n" "${file}" "${line_count}" "${warn_lines}" >&2
+        warn_violations=1
+    fi
+
+    if [[ -n "${fail_lines}" ]] && (( line_count > fail_lines )); then
+        fail_violation_count=$((fail_violation_count + 1))
+        printf "[FAIL] %s has %d lines (fail max: %d)\n" "${file}" "${line_count}" "${fail_lines}" >&2
+        fail_violations=1
+    fi
+done
+
+if (( warn_violations > 0 || fail_violations > 0 )); then
+    if [[ "${spaghetti_code}" == "true" ]]; then
+        printf "%b\n" "${red}===============================================" >&2
+        printf "!!! FOUND SPAGHETTI CODE !!!\n" >&2
+        printf "WARN THRESHOLD VIOLATIONS: %d\n" "${warn_violation_count}" >&2
+        printf "FAIL THRESHOLD VIOLATIONS: %d\n" "${fail_violation_count}" >&2
+        printf "BUILD WILL CONTINUE. PLEASE FIX THESE FILES.\n" >&2
+        printf "%b\n" "===============================================${reset}" >&2
+        printf "%b\n" "${yellow}[WARN] sane_checks allowed violations because of -spaghetti_code flag.${reset}"
+        exit 0
+    fi
+
+    if (( fail_violations > 0 )); then
+        fail "Line-count sanity check failed (use -spaghetti_code to warn only)"
+    fi
+fi

@@ -1,0 +1,24 @@
+{
+    "firmwares": {
+        "foo": {
+            "path": "./foo_stm32",
+            "cmake_build_type": "FOO_APPLICATION",
+            "cmake_elf_name": "foo_application",
+            "version_variable": "FOO_API_VERSION",
+            "version_suffix": "PROD",
+            "version_path": "./foo_stm32/version.h"
+        },
+        "bar": {
+            "path": "./bar_stm32",
+            "cmake_build_type": "BAR_APPLICATION",
+            "cmake_elf_name": "bar_application",
+            "version_variable": "BAR_API_VERSION",
+            "version_suffix": "PROD",
+            "version_path": "./bar_stm32/version.h"
+        }
+    },
+    "toolchain": {
+        "compiler_path": "/opt/gcc-arm-none-eabi/bin",
+        "programmer": "./scripts/debug/program-stm32.sh"
+    }
+}

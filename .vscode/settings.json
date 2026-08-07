@@ -1,0 +1,39 @@
+{
+    "editor.minimap.enabled": false,
+    "pclp_exe": "/opt/pclp/pclp64_linux",
+    "vscode_lnt": "${workspaceFolder}/.vscode/vscode_pclint.lnt",
+    "terminal.integrated.scrollback": 1000,
+    "linux_command": "| nl -w1 -s. | sed 's#\\.:#.${file}:#g'",
+    "files.eol": "\n",
+    "telemetry.telemetryLevel": "off",
+    "cSpell.language": "en-GB",
+    "editor.rulers": [
+        80
+    ],
+    "csharp.suppressDotnetInstallWarning": true,
+    "c-cpp-flylint.pclintplus.headerArgs": [],
+    "c-cpp-flylint.pclintplus.executable": "/opt/pclp/pclp64_linux",
+    "c-cpp-flylint.pclintplus.enable": true,
+    "c-cpp-flylint.pclintplus.configFile": "${workspaceFolder}/linter/pclint-cfg/loptions.lnt ${workspaceFolder}/linter/pclint-cfg/proj-au-misra3.lnt",
+    "cmake.showOptionsMovedNotification": false,
+    "doxdocgen.file.fileTemplate": "\\file {name}",
+    "doxdocgen.generic.briefTemplate": "\\brief {text}",
+    "doxdocgen.cpp.tparamTemplate": "\\param {param} ",
+    "doxdocgen.file.copyrightTag": [],
+    "doxdocgen.file.versionTag": "",
+    "doxdocgen.generic.authorEmail": "",
+    "doxdocgen.generic.authorName": "",
+    "doxdocgen.generic.authorTag": "",
+    "doxdocgen.generic.dateTemplate": "",
+    "cortex-debug.armToolchainPath": "/opt/gcc-arm-none-eabi/bin/",
+    "files.associations": {
+        "*.h": "c",
+        "*.c": "c",
+        "**/stdhpp/**": "cpp"
+    },
+    "clang-format.assumeFilename": ".clang-format",
+    "C_Cpp.errorSquiggles": "disabled",
+    "explorer.excludeGitIgnore": false,
+    "search.useIgnoreFiles": false,
+    "cortex-debug.variableUseNaturalFormat": false
+}

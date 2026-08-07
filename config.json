@@ -1,0 +1,27 @@
+{
+    "fw_dev_image": {
+        "base": "parrotrueper/arm32_fw_tchain:1.1.2",
+        "name": "dev_firmware_testing",
+        "file": "./dev-docker/Dockerfile",
+        "context": "./dev-docker",
+        "username": "rabbit"
+    },
+    "net_default": {
+        "broker": "192.168.1.100",
+        "port": 1883,
+        "device": "192.168.1.101"
+    },
+    "api_versions": {
+        "proj_name": "Foo_Bar",
+        "path": "./config",
+        "base_name": "autoVersion",
+        "c_file": "autoVersion.c",
+        "h_file": "autoVersion.h",
+        "struct_t": "st_auto_version_t"
+    },
+    "id_prefix": {
+        "FOO_API_VERSION": "FOO-",
+        "BAR_API_VERSION": "BAR-"
+
+    }
+}

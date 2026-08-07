@@ -1,0 +1,5 @@
+# ignore third party libraries
+
+
+./foo_stm32/AZURE_RTOS/*
+./bar_stm32/Drivers/*

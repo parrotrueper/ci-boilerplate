@@ -1,0 +1,113 @@
+{
+    "version": "2.0.0",
+    "configurations": [
+        {
+            "name": "stlink foo_test",
+            "cwd": "${workspaceFolder}/foo_stm32",
+            "executable": "${workspaceFolder}/foo_stm32/build/foo.elf",
+            "request": "launch",
+            "type": "cortex-debug",
+            "servertype": "stlink",
+            //"preLaunchTask": "Build_foo_test",
+            "svdFile": "${workspaceFolder}/scripts/debug/STM32H743.svd",
+            "postRestartCommands": [
+                "monitor reset halt",
+                "monitor reset init"
+            ],
+            "liveWatch": {
+                "enabled": true,
+                "samplesPerSecond": 4
+            }
+        },
+        {
+            "name": "openocd bar",
+            "cwd": "${workspaceFolder}/bar_stm32",
+            "type": "cortex-debug",
+            "request": "launch",
+            "servertype": "openocd",
+            "executable": "${workspaceFolder}/bar_stm32/build/bar.elf",
+            "svdFile": "${workspaceFolder}/scripts/debug/STM32H743.svd",
+            "runToEntryPoint": "main",
+            "device": "STM32H743",
+            "interface": "swd",
+            "configFiles": [
+                "interface/stlink.cfg",
+                "target/stm32h7x.cfg"
+            ],
+            "openOCDLaunchCommands": [
+                "adapter speed 400"
+            ],
+            // "preLaunchTask": "Build bar application",
+            "postRestartCommands": [
+                "monitor reset halt",
+                "monitor reset init"
+            ]
+        },
+        {
+            "name": "stutil Foo",
+            "cwd": "${workspaceFolder}/foo_stm32",
+            "executable": "${workspaceFolder}/foo_stm32/build/foo.elf",
+            "request": "launch",
+            "type": "cortex-debug",
+            "servertype": "stutil",
+            "device": "STM32H743",
+            "interface": "swd",
+            "serverpath": "/usr/bin/st-util",
+            "runToEntryPoint": "main",
+            //"preLaunchTask": "Build_foo_test",
+            "svdFile": "${workspaceFolder}/scripts/debug/STM32H743.svd",
+            "postRestartCommands": [
+                "monitor halt",
+                "monitor reset "
+            ],
+            "showDevDebugOutput": "raw"
+        },
+
+        {
+          "name": "Debug foo unit test",
+          "type": "cppdbg",
+          "request": "launch",
+          "program": "${workspaceFolder}/foo_app/test/build/unit_tests",
+          "cwd": "${workspaceFolder}/foo_app/test/build",
+          "args": ["--gtest_filter=${input:unitTestFilter}"],
+          "stopAtEntry": false,
+          "MIMode": "gdb",
+          "miDebuggerPath": "/usr/bin/gdb",
+          "externalConsole": false,
+          "setupCommands": [
+            {
+              "description": "Enable pretty-printing",
+              "text": "-enable-pretty-printing",
+              "ignoreFailures": true
+            }
+          ]
+        },
+        {
+          "name": "Debug bar unit test",
+          "type": "cppdbg",
+          "request": "launch",
+          "program": "${workspaceFolder}/bar_app/test/build/unit_tests",
+          "cwd": "${workspaceFolder}/bar_app/test/build",
+          "args": ["--gtest_filter=${input:unitTestFilter}"],
+          "stopAtEntry": false,
+          "MIMode": "gdb",
+          "miDebuggerPath": "/usr/bin/gdb",
+          "externalConsole": false,
+          "setupCommands": [
+            {
+              "description": "Enable pretty-printing",
+              "text": "-enable-pretty-printing",
+              "ignoreFailures": true
+            }
+          ]
+        }
+    ],
+    "inputs": [
+  {
+    "id": "unitTestFilter",
+    "type": "promptString",
+    "description": "Google Test filter",
+    "default": "fooComms.SomeGtestToDebugName"
+  }
+]
+}
