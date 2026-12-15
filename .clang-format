@@ -1,6 +1,5 @@
 ---
 Language:        Cpp
-# BasedOnStyle:  CellularOrigins
 AccessModifierOffset: -2
 AlignAfterOpenBracket: Align
 AlignArrayOfStructures: None
@@ -59,7 +58,6 @@ BreakAfterJavaFieldAnnotations: false
 BreakStringLiterals: true
 ColumnLimit:     80
 CommentPragmas: '^(?: IWYU pragma:|\\s*lint)'
-#CommentPragmas:  '^ IWYU pragma:'
 QualifierAlignment: Leave
 CompactNamespaces: false
 ConstructorInitializerIndentWidth: 4
